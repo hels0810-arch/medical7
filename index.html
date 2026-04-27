@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>疾病檢測互動探索：掌握健康先機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: 醫學深邃與純淨 (Slate-50 背景, Teal-600 主色, Cyan-500 輔色, Slate-900 強調) -->
+    <!-- Application Structure Plan: 
+        1. 核心定義 (Definition): 置於頂部，作為資訊基礎。
+        2. 檢測技術儀表板 (Methods): 介紹血液、影像與分子生物學，讓使用者先了解「工具」。
+        3. 進步趨勢圖表 (Evolution): 量化展示技術演進。
+        4. 深度解析 (The WHY - 科技動動腦): 根據建議移至最後。作為 SPA 的「終章」，使用互動模擬器總結 PDF 提到的價值（阻斷、成本、傳染、心理），強化學習記憶。
+        此順序能引導使用者從「認識工具」到「看見進步」，最後「理解意義」。 -->
+    <!-- Visualization & Content Choices: 
+        - 技術分類器: Grid 佈局 -> 目標：組織內容。
+        - 效能演進圖: Chart.js Line Chart -> 目標：量化趨勢。
+        - 價值對比矩陣: 移至底部。自定義 HTML/CSS 條形圖 -> 目標：深度對比「及時」與「延遲」的結果。
+        - 確認：無 SVG，無 Mermaid JS。使用 Unicode 與 Canvas。 -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .benefit-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.1);
+        }
+
+        .outcome-bar {
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl">🔬</span>
+                <span class="font-bold text-xl tracking-tight text-slate-900">疾病檢測 <span class="text-teal-600">數位報告</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                <a href="#intro" class="hover:text-teal-600 transition">基礎定義</a>
+                <a href="#methods" class="hover:text-teal-600 transition">檢測方法</a>
+                <a href="#evolution" class="hover:text-teal-600 transition">科技演進</a>
+                <a href="#why" class="hover:text-teal-600 transition">及時重要性</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-32">
+
+        <!-- Section 1: Overview -->
+        <section id="intro" class="text-center space-y-6 pt-10">
+            <h1 class="text-4xl md:text-6xl font-black text-slate-900 leading-tight">
+                掌握健康的第一道<br><span class="text-teal-600">數位防線</span>
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                疾病檢測是現代醫療的基石。它不只是科學實驗，更是醫療決策的指南針，協助我們識別病原、評估程度並預見趨勢。
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8">
+                <div class="p-6 bg-white rounded-3xl border border-stone-100 shadow-sm">
+                    <div class="text-teal-600 font-bold text-2xl mb-1">🔍 識別</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">身分確認</div>
+                </div>
+                <div class="p-6 bg-white rounded-3xl border border-stone-100 shadow-sm">
+                    <div class="text-teal-600 font-bold text-2xl mb-1">🧬 種類</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">精準分類</div>
+                </div>
+                <div class="p-4 bg-white rounded-3xl border border-stone-100 shadow-sm">
+                    <div class="text-teal-600 font-bold text-2xl mb-1">📊 程度</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">嚴重評估</div>
+                </div>
+                <div class="p-4 bg-white rounded-3xl border border-stone-100 shadow-sm">
+                    <div class="text-teal-600 font-bold text-2xl mb-1">📈 趨勢</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest">發展導航</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Methods -->
+        <section id="methods" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div class="space-y-4">
+                    <h2 class="text-3xl font-bold text-slate-900 tracking-tight">常見的疾病檢測方法</h2>
+                    <p class="text-slate-500 max-w-xl text-lg">了解現代醫學如何從血液、結構與遺傳層面全面防禦。</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Method 1 -->
+                <div class="benefit-card bg-white p-8 rounded-[2rem] border border-stone-100 shadow-sm relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-6 text-4xl opacity-10 group-hover:opacity-20 transition-opacity">🩸</div>
+                    <h3 class="text-xl font-bold mb-4 text-red-600">血液檢測</h3>
+                    <p class="text-sm text-slate-500 mb-8 leading-relaxed">透過採集血液樣本分析生化指標。這是最普及的體檢基礎。</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-red-50 rounded-full text-[11px] font-bold text-red-800">血糖檢測</span>
+                        <span class="px-3 py-1 bg-red-50 rounded-full text-[11px] font-bold text-red-800">血脂檢測</span>
+                    </div>
+                </div>
+                <!-- Method 2 -->
+                <div class="benefit-card bg-white p-8 rounded-[2rem] border border-stone-100 shadow-sm relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-6 text-4xl opacity-10 group-hover:opacity-20 transition-opacity">📸</div>
+                    <h3 class="text-xl font-bold mb-4 text-blue-600">影像學檢查</h3>
+                    <p class="text-sm text-slate-500 mb-8 leading-relaxed">利用物理波譜透視人體結構，直觀觀察病變位置。</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-50 rounded-full text-[11px] font-bold text-blue-800">X光攝影</span>
+                        <span class="px-3 py-1 bg-blue-50 rounded-full text-[11px] font-bold text-blue-800">超音波</span>
+                        <span class="px-3 py-1 bg-blue-50 rounded-full text-[11px] font-bold text-blue-800">CT / MRI</span>
+                    </div>
+                </div>
+                <!-- Method 3 -->
+                <div class="benefit-card bg-white p-8 rounded-[2rem] border border-stone-100 shadow-sm relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-6 text-4xl opacity-10 group-hover:opacity-20 transition-opacity">🧬</div>
+                    <h3 class="text-xl font-bold mb-4 text-emerald-600">分子生物學檢測</h3>
+                    <p class="text-sm text-slate-500 mb-8 leading-relaxed">在分子水平偵測遺傳物質或蛋白質，達成精準化診斷。</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-emerald-50 rounded-full text-[11px] font-bold text-emerald-800">PCR 檢測</span>
+                        <span class="px-3 py-1 bg-emerald-50 rounded-full text-[11px] font-bold text-emerald-800">基因定序</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Evolution -->
+        <section id="evolution" class="scroll-mt-20">
+            <div class="bg-white rounded-[3rem] p-8 md:p-16 border border-stone-100 shadow-sm">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="space-y-8">
+                        <div>
+                            <h2 class="text-3xl font-bold mb-4">技術演進：從傳統到現代</h2>
+                            <p class="text-slate-600 leading-relaxed">
+                                檢測技術已從傳統緩慢的生化實驗，演進至現代高靈敏度的數位診斷。靈敏度與準確性的同步提升，是這場革命的核心。
+                            </p>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4 p-4 rounded-2xl hover:bg-stone-50 transition">
+                                <div class="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center text-teal-600 shrink-0 font-bold">1</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">早期發現與診斷</h4>
+                                    <p class="text-sm text-slate-500">在症狀尚不明顯時識別病因，掌握先機。</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4 p-4 rounded-2xl hover:bg-stone-50 transition">
+                                <div class="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center text-teal-600 shrink-0 font-bold">2</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">優化預後效果</h4>
+                                    <p class="text-sm text-slate-500">精準個人化醫療顯著提升治癒率，降低併發症。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-center font-bold text-slate-400 uppercase tracking-widest text-[10px] mb-6">效能演進模型 (數位化趨勢)</h4>
+                        <div class="chart-container">
+                            <canvas id="techChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: The "WHY" (科技動動腦 - 置於網頁最後) -->
+        <section id="why" class="scroll-mt-20 pb-12">
+            <div class="bg-slate-900 rounded-[3rem] p-8 md:p-16 text-white overflow-hidden shadow-2xl relative">
+                <div class="absolute top-0 left-0 w-96 h-96 bg-teal-500/10 rounded-full blur-[80px] -ml-48 -mt-48"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                        <div class="space-y-4">
+                            <div class="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 rounded-full text-xs font-bold tracking-widest">
+                                科技動動腦：深度思考
+                            </div>
+                            <h2 class="text-4xl font-bold">為什麼及時檢測對治療很重要？</h2>
+                        </div>
+                        <p class="text-teal-500 font-bold text-xl italic tracking-tight">「預防勝於治療」</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-12 items-start">
+                        <!-- Pillars of Importance -->
+                        <div class="grid grid-cols-1 gap-6">
+                            <div class="p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors group">
+                                <h3 class="text-teal-400 font-bold flex items-center mb-3">
+                                    <span class="mr-3">🛡️</span> 阻斷惡化
+                                </h3>
+                                <p class="text-slate-400 text-sm leading-relaxed group-hover:text-slate-200 transition-colors">
+                                    癌症或心血管疾病在早期較易控制。及時檢測能有效防止病灶擴大或轉移，掌握黃金治療期。
+                                </p>
+                            </div>
+                            <div class="p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors group">
+                                <h3 class="text-teal-400 font-bold flex items-center mb-3">
+                                    <span class="mr-3">💰</span> 降低醫療成本
+                                </h3>
+                                <p class="text-slate-400 text-sm leading-relaxed group-hover:text-slate-200 transition-colors">
+                                    早期治療通常比晚期手術或長期用藥成本更低，顯著減輕患者身心與經濟負擔。
+                                </p>
+                            </div>
+                            <div class="p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors group">
+                                <h3 class="text-teal-400 font-bold flex items-center mb-3">
+                                    <span class="mr-3">🌍</span> 防止傳染擴散
+                                </h3>
+                                <p class="text-slate-400 text-sm leading-relaxed group-hover:text-slate-200 transition-colors">
+                                    對於流行性疾病，及時檢測能迅速隔離病源，成為保護家人與社區安全的第一道屏障。
+                                </p>
+                            </div>
+                            <div class="p-6 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors group">
+                                <h3 class="text-teal-400 font-bold flex items-center mb-3">
+                                    <span class="mr-3">🧘</span> 心理支持
+                                </h3>
+                                <p class="text-slate-400 text-sm leading-relaxed group-hover:text-slate-200 transition-colors">
+                                    確切的診斷能消除未知恐懼，使患者能積極配合治療方案，轉化恐懼為康復動力。
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Simulator Card -->
+                        <div class="bg-white rounded-[2rem] p-8 text-slate-900 shadow-2xl">
+                            <h4 class="font-bold text-xl mb-8 flex items-center">
+                                <span class="w-1.5 h-6 bg-teal-600 rounded-full mr-3"></span>
+                                檢測時機結果對比
+                            </h4>
+                            
+                            <div class="flex bg-slate-100 p-1.5 rounded-xl mb-10">
+                                <button onclick="toggleScenario('early')" id="btn-early" class="flex-1 py-2 rounded-lg text-sm font-bold bg-white shadow-sm text-teal-700 transition-all">及時檢測</button>
+                                <button onclick="toggleScenario('late')" id="btn-late" class="flex-1 py-2 rounded-lg text-sm font-bold text-slate-500 transition-all">延遲檢測</button>
+                            </div>
+                            
+                            <div class="space-y-8">
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                        <span>預估治癒機率 (Estimated Recovery)</span>
+                                        <span id="rate-cure" class="text-teal-600">92%</span>
+                                    </div>
+                                    <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="bar-cure" class="outcome-bar h-full bg-teal-500" style="width: 92%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                        <span>治療侵入度 (Treatment Invasiveness)</span>
+                                        <span id="rate-comp" class="text-slate-600">極低</span>
+                                    </div>
+                                    <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="bar-comp" class="outcome-bar h-full bg-cyan-500" style="width: 15%"></div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                                        <span>社會經濟負擔 (Socio-Economic Cost)</span>
+                                        <span id="rate-cost" class="text-slate-600">低負擔</span>
+                                    </div>
+                                    <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="bar-cost" class="outcome-bar h-full bg-amber-500" style="width: 10%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-12 p-5 bg-teal-50 rounded-2xl border border-teal-100">
+                                <p class="text-xs text-teal-800 leading-relaxed italic">
+                                    " 及時檢測不僅是技術的勝利，更是對生命質量的尊重與守護。 "
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-16 text-center border-t border-white/5">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <div class="text-teal-500 text-3xl font-bold">🩺</div>
+            <p class="text-sm font-medium tracking-wide">疾病檢測是守護人類健康的第一道堅實防線。</p>
+            <div class="pt-8 text-[10px] text-slate-700 uppercase tracking-[0.2em]">
+                Digital Report on Medical Technology Evolution · 2024
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scenario Toggle Logic
+        function toggleScenario(type) {
+            const btnEarly = document.getElementById('btn-early');
+            const btnLate = document.getElementById('btn-late');
+            const barCure = document.getElementById('bar-cure');
+            const barComp = document.getElementById('bar-comp');
+            const barCost = document.getElementById('bar-cost');
+            const rateCure = document.getElementById('rate-cure');
+            const rateComp = document.getElementById('rate-comp');
+            const rateCost = document.getElementById('rate-cost');
+
+            if (type === 'early') {
+                btnEarly.className = 'flex-1 py-2 rounded-lg text-sm font-bold bg-white shadow-sm text-teal-700 transition-all';
+                btnLate.className = 'flex-1 py-2 rounded-lg text-sm font-bold text-slate-500 transition-all';
+
+                barCure.style.width = '92%';
+                barComp.style.width = '15%';
+                barCost.style.width = '10%';
+                rateCure.innerText = '92%';
+                rateComp.innerText = '極低';
+                rateCost.innerText = '低負擔';
+                rateCure.className = 'text-teal-600';
+            } else {
+                btnLate.className = 'flex-1 py-2 rounded-lg text-sm font-bold bg-white shadow-sm text-red-700 transition-all';
+                btnEarly.className = 'flex-1 py-2 rounded-lg text-sm font-bold text-slate-500 transition-all';
+
+                barCure.style.width = '35%';
+                barComp.style.width = '88%';
+                barCost.style.width = '95%';
+                rateCure.innerText = '35%';
+                rateComp.innerText = '極高 (手術為主)';
+                rateCost.innerText = '重度負擔';
+                rateCure.className = 'text-red-600';
+            }
+        }
+
+        // Initialize Charts
+        window.onload = function() {
+            const ctx = document.getElementById('techChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['傳統階段', '發展時期', '數位轉型', '現代精準'],
+                    datasets: [
+                        {
+                            label: '檢測靈敏度',
+                            data: [20, 48, 75, 98],
+                            borderColor: '#0d9488',
+                            backgroundColor: 'rgba(13, 148, 136, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            borderWidth: 3,
+                            pointRadius: 5,
+                            pointBackgroundColor: '#0d9488'
+                        },
+                        {
+                            label: '準確可靠性',
+                            data: [35, 60, 82, 96],
+                            borderColor: '#0284c7',
+                            backgroundColor: 'transparent',
+                            fill: false,
+                            tension: 0.4,
+                            borderWidth: 3,
+                            borderDash: [6, 4],
+                            pointRadius: 5,
+                            pointBackgroundColor: '#0284c7'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { size: 12, family: "'Noto Sans TC', sans-serif" },
+                                padding: 20,
+                                usePointStyle: true
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: '#f8fafc' },
+                            ticks: { callback: v => v + '%' }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
